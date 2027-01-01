@@ -72,4 +72,4 @@ curl http://localhost:8080/health
 
 ## Maintained By
 
-**SB Technolagia** — [@sbtechnolagia-pixel](https://github.com/sbtechnolagia-pixel) · [sbtechnolagia@gmail.com](mailto:sbtechnolagia@gmail.com)
+**SB Technolagia** — [@sbtechnolagia](https://github.com/sbtechnolagia) · [sbtechnolagia@gmail.com](mailto:sbtechnolagia@gmail.com)
