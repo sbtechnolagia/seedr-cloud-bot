@@ -9,9 +9,9 @@ from flask import Flask
 # -------------------------------------------------------------
 # Configuration
 # -------------------------------------------------------------
-SEEDR_EMAIL = os.environ.get("SEEDR_EMAIL", "sbt.console@gmail.com")
-SEEDR_PASS = os.environ.get("SEEDR_PASS", "Admin@123")
-GDRIVE_WEBHOOK_URL = os.environ.get("GDRIVE_WEBHOOK_URL", "https://script.google.com/macros/s/AKfycbzSHqtAKu1CaNZxKaE4GWvgZRbLJTXCBU83S4KXNlrlNQp498PL2OuimHEJaueZzMAj/exec")
+SEEDR_EMAIL = os.environ.get("SEEDR_EMAIL", "")
+SEEDR_PASS = os.environ.get("SEEDR_PASS", "")
+GDRIVE_WEBHOOK_URL = os.environ.get("GDRIVE_WEBHOOK_URL", "")
 CHECK_INTERVAL = int(os.environ.get("CHECK_INTERVAL", "15"))
 
 SEEDR_BASE_URL = "https://www.seedr.cc"
@@ -213,6 +213,18 @@ def process_folder(folder_id=0):
             delete_seedr_folder(sub_id)
 
 def worker_loop():
+    missing = [
+        name for name, val in [
+            ("SEEDR_EMAIL", SEEDR_EMAIL),
+            ("SEEDR_PASS", SEEDR_PASS),
+            ("GDRIVE_WEBHOOK_URL", GDRIVE_WEBHOOK_URL),
+        ]
+        if not val
+    ]
+    if missing:
+        print(f"❌ [Cloud Bot] Missing required environment variables: {', '.join(missing)}")
+        return
+
     print("🚀 [Cloud Bot] Background Worker Started!")
     if not login_seedr():
         print("❌ Seedr login failed in cloud worker.")
